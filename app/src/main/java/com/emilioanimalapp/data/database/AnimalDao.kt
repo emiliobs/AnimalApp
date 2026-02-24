@@ -17,12 +17,12 @@ interface AnimalDao {
     // EN: ADD a new animal - like writing a new name on the list
     // ES: AGREGAR un nuevo animal - como escribir un nombre nuevo en la lista ➕
     @Insert(onConflict = OnConflictStrategy.REPLACE)
-    suspend fun insertAnimal(animal: Animal)
+    suspend fun insertAnimal(animal: Animal): Long
 
     // EN: UPDATE an animal - like erasing and rewriting on the list
     // ES: ACTUALIZAR un animal - como borrar y reescribir en la lista ✏️
     @Update
-    suspend fun updateAnimal(animal: Animal)
+    suspend fun updateAnimal(animal: Animal): Int
 
     // EN: DELETE an animal - like crossing out a name from the list
     // ES: ELIMINAR un animal - como tachar un nombre de la lista 🗑️
