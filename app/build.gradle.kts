@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.emilioanimalapp"
-    compileSdk = 35  // ✅ Simple y correcto
+    compileSdk = 35
 
     defaultConfig {
         applicationId = "com.emilioanimalapp"
@@ -27,6 +27,12 @@ android {
         }
     }
 
+    buildFeatures {
+        // EN: ViewBinding creates automatic "remote controls" for our layouts
+        // ES: ViewBinding crea "controles remotos" automáticos para nuestros layouts 🎮
+        viewBinding = true
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -38,7 +44,7 @@ android {
 }
 
 dependencies {
-    // ✅ Android básico - Lo que toda app necesita
+    // ✅ Android básico
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
     implementation(libs.material)
@@ -46,27 +52,21 @@ dependencies {
     implementation(libs.androidx.constraintlayout)
 
     // 🗄️ ROOM - Nuestra base de datos
-    // EN: Room is like a super organized filing cabinet
-    // ES: Room es como un archivero súper organizado
     val roomVersion = "2.6.1"
     implementation("androidx.room:room-runtime:$roomVersion")
     implementation("androidx.room:room-ktx:$roomVersion")
     ksp("androidx.room:room-compiler:$roomVersion")
 
-    // 🧠 VIEWMODEL - El cerebro de nuestra app
-    // EN: ViewModel remembers data even when you rotate the screen
-    // ES: ViewModel recuerda los datos aunque gires la pantalla
+    // 🧠 VIEWMODEL - El cerebro
     val lifecycleVersion = "2.8.7"
     implementation("androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycleVersion")
     implementation("androidx.lifecycle:lifecycle-livedata-ktx:$lifecycleVersion")
     implementation("androidx.activity:activity-ktx:1.9.3")
 
-    // 🖼️ GLIDE - Para mostrar imágenes fácil
-    // EN: Glide is like a magic picture frame loader
-    // ES: Glide es como un cargador mágico de marcos de fotos
+    // 🖼️ GLIDE - Para imágenes
     implementation("com.github.bumptech.glide:glide:4.16.0")
 
-    // 📋 Testing - Para probar que todo funciona
+    // 📋 Testing
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
